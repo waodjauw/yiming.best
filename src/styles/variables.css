@@ -1,0 +1,82 @@
+/*
+ * 主题变量。浅色是默认值；深色有两种触发方式：
+ *   1. 没手动选过 → 跟随系统（prefers-color-scheme: dark）
+ *   2. 手动选过   → <html data-theme="dark|light"> 优先
+ */
+:root {
+  color-scheme: light;
+  --bg: #fbfaf8;
+  --bg-elevated: #ffffff;
+  --bg-muted: #f2f0ec;
+  --text: #1d1b18;
+  --text-muted: #57524b;
+  --text-faint: #6f6a62;
+  --border: #e4e0d9;
+  --accent: #0f6e63;
+  --accent-hover: #0b5a51;
+  --accent-soft: #e2f1ee;
+  --accent-contrast: #ffffff;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --success: #116b3a;
+  --success-soft: #e6f4ec;
+  --warning: #8a4b00;
+  --warning-soft: #fdf1df;
+  --shadow: 0 1px 2px rgb(29 27 24 / 6%), 0 4px 16px rgb(29 27 24 / 6%);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --content: 720px;
+  --wide: 1040px;
+  --gutter: clamp(16px, 4vw, 32px);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121212;
+  --bg-elevated: #1b1b1a;
+  --bg-muted: #232321;
+  --text: #ecebe8;
+  --text-muted: #b5b1aa;
+  --text-faint: #9a958d;
+  --border: #33322f;
+  --accent: #4fd1bf;
+  --accent-hover: #7fe0d2;
+  --accent-soft: #15322e;
+  --accent-contrast: #0b1f1c;
+  --danger: #ff8a7a;
+  --danger-soft: #3a1d19;
+  --success: #6fdc9a;
+  --success-soft: #16301f;
+  --warning: #f5b65b;
+  --warning-soft: #352712;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #121212;
+    --bg-elevated: #1b1b1a;
+    --bg-muted: #232321;
+    --text: #ecebe8;
+    --text-muted: #b5b1aa;
+    --text-faint: #9a958d;
+    --border: #33322f;
+    --accent: #4fd1bf;
+    --accent-hover: #7fe0d2;
+    --accent-soft: #15322e;
+    --accent-contrast: #0b1f1c;
+    --danger: #ff8a7a;
+    --danger-soft: #3a1d19;
+    --success: #6fdc9a;
+    --success-soft: #16301f;
+    --warning: #f5b65b;
+    --warning-soft: #352712;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
+  }
+}

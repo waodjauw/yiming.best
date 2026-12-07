@@ -1,0 +1,14 @@
+# Cloudflare Pages 配置（wrangler pages dev / deploy 会读取这个文件）
+name = "yiming-best"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+# 留言限流用的 KV。id 是 `npx wrangler kv namespace create RATE_LIMIT` 输出的值；
+# 本地 `wrangler pages dev` 会用 .wrangler/ 下的模拟 KV，不需要真实 id。
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# LARK_WEBHOOK_URL 是密钥，不写在这里：
+#   本地：写进 .dev.vars
+#   线上：npx wrangler pages secret put LARK_WEBHOOK_URL --project-name yiming-best
