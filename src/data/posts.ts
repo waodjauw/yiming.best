@@ -15,9 +15,9 @@ export const posts: Post[] = [
     slug: 'taskflow-sse-weekly-report',
     title: 'TaskFlow 的 SSE 流式周报与断流重试',
     description:
-      '从 Express 转发大模型流式响应，到前端用 fetch + ReadableStream 边收边渲染，再到失败重试：按 TaskFlow 仓库里的真实代码拆一遍，也写清楚现在还没处理好的地方。',
+      '服务端把大模型的流式响应转成 SSE，前端用 fetch + ReadableStream 边收边渲染；断流重试从「跳过前 N 个字」改成「清空后从头重新生成」，关弹窗真正中止请求。按 TaskFlow 的真实代码拆一遍，也写清楚还没处理好的地方。',
     date: '2026-12-08',
-    tags: ['SSE', '流式输出', 'Express', 'Vue 3'],
+    tags: ['SSE', '流式输出', 'Cloudflare Pages Functions', 'Vue 3'],
     project: 'taskflow',
   },
   {

@@ -35,10 +35,10 @@ export const projects: Project[] = [
     name: 'TaskFlow 智能任务管理系统',
     tagline: '接入大模型的任务管理应用：一句话建任务、AI 拆解目标、SSE 流式生成周报。',
     description:
-      'TaskFlow：Vue 3 + Pinia 前端、Express 后端代理 DeepSeek 的任务管理系统，支持自然语言创建任务、AI 拆解子任务、SSE 流式周报，手写 CSS 三端响应式。',
-    period: '2026.05 – 2026.07',
+      'TaskFlow：Vue 3 + Pinia 前端、Cloudflare Pages Functions 代理 DeepSeek 的任务管理系统，支持自然语言创建任务、AI 拆解子任务、SSE 流式周报，AI 接口按 IP 限流，手写 CSS 三端响应式。',
+    period: '2026.05 – 2026.12',
     role: '个人项目 · 独立开发（前端 + 后端）',
-    stack: ['Vue 3', 'Pinia', 'Vue Router', 'Vite', 'Node.js', 'Express', 'DeepSeek API', 'Vitest', 'Playwright', 'GitHub Actions'],
+    stack: ['Vue 3', 'Pinia', 'Vue Router', 'Vite', 'Cloudflare Pages Functions', 'Workers KV', 'Express', 'DeepSeek API', 'Vitest', 'Playwright', 'GitHub Actions'],
     links: [
       { label: '在线演示', href: 'https://taskflow.yiming.best' },
       { label: '静态版（GitHub Pages）', href: 'https://waodjauw.github.io/taskflow/' },
@@ -74,7 +74,22 @@ export const projects: Project[] = [
       { label: '在线演示', href: 'https://healthplan.yiming.best' },
       { label: '源码', href: 'https://github.com/waodjauw/HealthPlan' },
     ],
-    images: [],
+    images: [
+      {
+        src: '/images/projects/healthplan-desktop.webp',
+        alt: 'HealthPlan Web 端首页：左侧当天吃了什么（5 条记录及各自热量），右侧当日汇总 1,083 kcal 和碳水、蛋白质、脂肪的克数与供能占比',
+        width: 1200,
+        height: 750,
+        caption: 'Web 端首页（体验账号的示例数据，2026-12-08 截图）',
+      },
+      {
+        src: '/images/projects/healthplan-mobile.webp',
+        alt: 'HealthPlan 手机端首页：当日汇总在上，饮食记录列表在下，每条记录可删除',
+        width: 480,
+        height: 1039,
+        caption: '手机端（同一个 Web 应用的响应式布局）',
+      },
+    ],
   },
   {
     slug: 'exerpedia',

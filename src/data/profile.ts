@@ -13,7 +13,7 @@ export const skills: { group: string; items: string }[] = [
   { group: '数据库', items: 'PostgreSQL（表设计、索引、JSON 字段）、Prisma ORM（建模与迁移）' },
   {
     group: '工程化',
-    items: 'Git / GitHub、GitHub Actions、Vitest 单元测试、Playwright 端到端测试；Render、GitHub Pages 部署',
+    items: 'Git / GitHub、GitHub Actions、Vitest 单元测试、Playwright 端到端测试；Cloudflare Pages / Pages Functions、Render、GitHub Pages 部署',
   },
   { group: 'AI 辅助开发', items: '使用 Claude Code、Codex 辅助需求拆解、编码、重构与测试用例编写' },
 ]
