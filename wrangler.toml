@@ -7,7 +7,7 @@ compatibility_date = "2026-12-01"
 # 本地 `wrangler pages dev` 会用 .wrangler/ 下的模拟 KV，不需要真实 id。
 [[kv_namespaces]]
 binding = "RATE_LIMIT"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "304edbf5ab904892a8ea621c81026c81"
 
 # LARK_WEBHOOK_URL 是密钥，不写在这里：
 #   本地：写进 .dev.vars
