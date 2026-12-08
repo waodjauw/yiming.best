@@ -18,7 +18,7 @@ const svg = readFileSync(pub('favicon.svg'), 'utf8').replace('<svg ', '<svg widt
 for (const size of [32, 180]) {
   const page = await browser.newPage({ viewport: { width: size, height: size } })
   // apple-touch-icon 不能有透明角（iOS 会填成黑色），所以 180 的版本铺满底色
-  const bg = size === 180 ? '#0f6e63' : 'transparent'
+  const bg = size === 180 ? '#1b1f4b' : 'transparent'
   await page.setContent(`<style>*{margin:0}body{width:${size}px;height:${size}px;background:${bg}}</style>${svg}`)
   await page.screenshot({ path: pub(size === 32 ? 'favicon-32.png' : 'apple-touch-icon.png'), omitBackground: size === 32 })
   await page.close()
