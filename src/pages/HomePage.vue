@@ -65,7 +65,7 @@ const liveLink = (slug: string) => projects.find((p) => p.slug === slug)?.links[
             <span class="hero__pulse" aria-hidden="true" />正在找全栈开发（偏前端）的工作，欢迎联系
           </p>
           <div class="hero__actions hero__in" style="--d: 5">
-            <a class="btn btn--primary" :href="`mailto:${EMAIL}`">
+            <a class="btn btn--primary" :href="`mailto:${EMAIL}`" data-allow-mismatch>
               <AppIcon name="mail" />
               {{ EMAIL }}
             </a>
@@ -210,7 +210,7 @@ const liveLink = (slug: string) => projects.find((p) => p.slug === slug)?.links[
           </h2>
           <p class="cta__sub" data-reveal v-reveal="160">正在找全栈开发（偏前端）的工作。发邮件或在网站上留言都可以。</p>
           <div class="hero__actions" data-reveal v-reveal="240">
-            <a class="btn btn--primary" :href="`mailto:${EMAIL}`">
+            <a class="btn btn--primary" :href="`mailto:${EMAIL}`" data-allow-mismatch>
               <AppIcon name="mail" />
               {{ EMAIL }}
             </a>

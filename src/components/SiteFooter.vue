@@ -7,7 +7,7 @@ import { EMAIL, GITHUB_URL } from '../site'
     <div class="container site-footer__inner">
       <p>© 2026 卢一铭</p>
       <ul>
-        <li><a :href="`mailto:${EMAIL}`">{{ EMAIL }}</a></li>
+        <li><a :href="`mailto:${EMAIL}`" data-allow-mismatch>{{ EMAIL }}</a></li>
         <li><a :href="GITHUB_URL" rel="noopener">GitHub</a></li>
         <li><a :href="`${GITHUB_URL}/yiming.best`" rel="noopener">本站源码</a></li>
       </ul>

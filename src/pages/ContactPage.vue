@@ -21,7 +21,7 @@ useSeo({
 
       <ul class="channels">
         <li>
-          <a class="card channel" :href="`mailto:${EMAIL}`">
+          <a class="card channel" :href="`mailto:${EMAIL}`" data-allow-mismatch>
             <AppIcon name="mail" />
             <span>
               <strong>邮箱</strong>
