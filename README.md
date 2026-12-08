@@ -32,7 +32,7 @@ yiming.best/
 ├── functions/api/contact.ts   # Cloudflare Pages Function，路由 /api/contact，只转调 server/
 ├── tests/contact.test.ts      # 留言接口单元测试（Vitest）
 ├── public/                    # favicon、分享图、robots.txt、项目截图
-└── scripts/                   # 生成 favicon PNG 和分享图的脚本（手动运行）
+└── scripts/                   # 生成 favicon PNG / favicon.ico 和分享图的脚本（手动运行；换图后把 index.html 里图标的 ?v= 加一）
 ```
 
 视觉：米白纸底 + 藏青墨色 + 暗金点缀（参考 regtank.ai）。动画的几条约定：

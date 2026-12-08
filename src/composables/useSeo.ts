@@ -19,7 +19,7 @@ export interface SeoOptions {
 export function useSeo(options: SeoOptions) {
   const fullTitle = options.title ? `${options.title} · ${SITE_NAME}` : SITE_TITLE
   const url = SITE_URL + (options.path === '/' ? '/' : options.path)
-  const image = SITE_URL + (options.image ?? '/og-default.png')
+  const image = SITE_URL + (options.image ?? '/og-default.png?v=2')
 
   useHead({
     title: fullTitle,

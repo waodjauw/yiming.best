@@ -1,9 +1,9 @@
-// 生成 favicon PNG 和默认分享图（og-default.png）。只在设计改动时手动运行：
+// 生成 favicon PNG / favicon.ico 和默认分享图（og-default.png）。只在设计改动时手动运行：
 //   node scripts/make-images.mjs <playwright-core 的路径>
 // 需要本机有 Chrome；仓库里提交的是生成好的图片，构建时不运行这个脚本。
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { join } from 'node:path'
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 
 const pw = process.argv[2]
 if (!pw) throw new Error('用法：node scripts/make-images.mjs <playwright-core/index.mjs 路径>')
@@ -24,9 +24,37 @@ for (const size of [32, 180]) {
   await page.close()
 }
 
+// favicon.ico：浏览器没看到 <link rel="icon"> 时会默认请求 /favicon.ico（Safari、部分书签 / RSS 工具）。
+// ICO 里直接装 16 / 32 / 48 三张 PNG（Vista 以后都支持 PNG 格式的 ICO 条目）
+const icoImages = []
+for (const size of [16, 32, 48]) {
+  const page = await browser.newPage({ viewport: { width: size, height: size } })
+  await page.setContent(`<style>*{margin:0}body{width:${size}px;height:${size}px}</style>${svg}`)
+  icoImages.push({ size, png: await page.screenshot({ omitBackground: true }) })
+  await page.close()
+}
+const header = Buffer.alloc(6 + 16 * icoImages.length)
+header.writeUInt16LE(0, 0) // reserved
+header.writeUInt16LE(1, 2) // type: icon
+header.writeUInt16LE(icoImages.length, 4)
+let offset = header.length
+icoImages.forEach(({ size, png }, i) => {
+  const e = 6 + i * 16
+  header.writeUInt8(size, e) // width
+  header.writeUInt8(size, e + 1) // height
+  header.writeUInt8(0, e + 2) // palette
+  header.writeUInt8(0, e + 3) // reserved
+  header.writeUInt16LE(1, e + 4) // color planes
+  header.writeUInt16LE(32, e + 6) // bits per pixel
+  header.writeUInt32LE(png.length, e + 8)
+  header.writeUInt32LE(offset, e + 12)
+  offset += png.length
+})
+writeFileSync(pub('favicon.ico'), Buffer.concat([header, ...icoImages.map((x) => x.png)]))
+
 const og = await browser.newPage({ viewport: { width: 1200, height: 630 } })
 await og.goto(pathToFileURL(join(root, 'scripts', 'og-template.html')).href)
 await og.waitForLoadState('load')
 await og.screenshot({ path: pub('og-default.png') })
 await browser.close()
-console.log('已生成 favicon-32.png、apple-touch-icon.png、og-default.png')
+console.log('已生成 favicon-32.png、apple-touch-icon.png、favicon.ico、og-default.png')

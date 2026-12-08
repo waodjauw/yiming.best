@@ -1,9 +1,9 @@
 /** 全站共用的基本信息。改邮箱、域名只改这里。 */
 export const SITE_URL = 'https://yiming.best'
 export const SITE_NAME = '卢一铭'
-export const SITE_TITLE = '卢一铭 · 全栈开发（偏前端）'
+export const SITE_TITLE = '卢一铭 · 全栈开发'
 export const SITE_DESCRIPTION =
-  '卢一铭的个人网站：全栈开发（偏前端），Vue 3 / React + TypeScript，Node.js（Express、NestJS）+ PostgreSQL。项目、经历与技术文章。'
+  '卢一铭的个人网站：全栈开发，Vue 3 / React + TypeScript，Node.js（Express、NestJS）+ PostgreSQL。项目、经历与技术文章。'
 /**
  * 线上开着 Cloudflare 的「邮箱地址混淆」：返回给浏览器的 HTML 里，mailto 链接和邮箱文字会被改写成
  * /cdn-cgi/l/email-protection 加一段解码脚本，和预渲染的 HTML 对不上，Vue 激活时会报 hydration mismatch。

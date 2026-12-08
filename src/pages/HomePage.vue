@@ -51,7 +51,7 @@ const liveLink = (slug: string) => projects.find((p) => p.slug === slug)?.links[
       <div class="hero__veil" aria-hidden="true" />
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow hero__in" style="--d: 0">Full-stack · 偏前端</p>
+          <p class="eyebrow hero__in" style="--d: 0">Full-stack Developer</p>
           <h1 id="hero-title" class="hero__title">
             <span class="hero__line hero__in" style="--d: 1">你好，我是卢一铭。</span>
             <span class="hero__line hero__line--ghost hero__in" style="--d: 2">做能上线的 Web 应用。</span>
@@ -62,7 +62,7 @@ const liveLink = (slug: string) => projects.find((p) => p.slug === slug)?.links[
             都已上线。开发中会用 Claude Code、Codex 辅助拆需求、写代码和测试。
           </p>
           <p class="hero__status hero__in" style="--d: 4">
-            <span class="hero__pulse" aria-hidden="true" />正在找全栈开发（偏前端）的工作，欢迎联系
+            <span class="hero__pulse" aria-hidden="true" />正在找全栈开发的工作，欢迎联系
           </p>
           <div class="hero__actions hero__in" style="--d: 5">
             <a class="btn btn--primary" :href="`mailto:${EMAIL}`" data-allow-mismatch>
@@ -209,7 +209,7 @@ const liveLink = (slug: string) => projects.find((p) => p.slug === slug)?.links[
             <span>一起做点</span>
             <span>能上线的东西？</span>
           </h2>
-          <p class="cta__sub" data-reveal v-reveal="160">正在找全栈开发（偏前端）的工作。发邮件或在网站上留言都可以。</p>
+          <p class="cta__sub" data-reveal v-reveal="160">正在找全栈开发的工作。发邮件或在网站上留言都可以。</p>
           <div class="hero__actions" data-reveal v-reveal="240">
             <a class="btn btn--primary" :href="`mailto:${EMAIL}`" data-allow-mismatch>
               <AppIcon name="mail" />

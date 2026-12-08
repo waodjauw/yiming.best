@@ -6,9 +6,10 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d0f22" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- 图标 URL 带版本号：浏览器按 URL 缓存图标，换图后要改 ?v=，否则老访客一直看到旧图标 -->
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <!--
       1. 在页面绘制前读出用户手动选过的主题，避免刷新时先闪一下浅色
       2. 标记 html.js：有 JS 时才把带 data-reveal 的内容先藏起来等进场动画；
