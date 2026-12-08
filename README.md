@@ -9,11 +9,11 @@
 
 ```
 yiming.best/
-├── index.html                 # HTML 模板；内联脚本在页面绘制前恢复用户选的主题，避免闪烁
+├── index.html                 # HTML 模板；内联脚本在绘制前恢复主题、给 <html> 加 js 标记（进场动画用）
 ├── vite.config.ts             # Vite + Markdown（Shiki 代码高亮）+ vite-ssg 配置；构建结束生成 sitemap.xml
 ├── wrangler.toml              # Cloudflare Pages 配置：输出目录 dist、KV 绑定 RATE_LIMIT
 ├── src/
-│   ├── main.ts                # ViteSSG 入口（开启 hydration）
+│   ├── main.ts                # ViteSSG 入口（开启 hydration，注册 v-reveal）
 │   ├── routes.ts              # 路由表：项目详情、文章路由由数据生成
 │   ├── site.ts                # 站点名、域名、邮箱、GitHub
 │   ├── data/                  # 项目、文章、技能的元数据（列表、页面头部、SEO 都从这里取）
@@ -21,8 +21,11 @@ yiming.best/
 │   │   ├── projects/*.md      # 项目详情正文（背景 / 我做了什么 / 难点与解决）
 │   │   └── posts/*.md         # 文章正文
 │   ├── pages/                 # 每个路由一个页面组件
-│   ├── components/            # 页头、页脚、主题切换、项目卡片、文章列表、留言表单
-│   ├── composables/           # useSeo（title / description / OG）、useTheme（三态主题）、静态正文不 hydrate
+│   ├── components/            # 页头、页脚、主题切换、项目卡片、文章列表、留言表单；
+│   │                          # BuildStory + StoryScene（首页钉住滚动的 TaskFlow 四步演示）、WebGLCanvas、CountUp
+│   ├── three/                 # three.js 场景：cardField（首屏卡片海）、goldOrb（页尾金色粒子球）
+│   ├── directives/reveal.ts   # v-reveal：滚进视口时加 data-revealed，配合 base.css 的 [data-reveal] 做进场动画
+│   ├── composables/           # useSeo、useTheme（三态主题）、useThreeScene（WebGL 懒加载 / 暂停 / 换色）、静态正文不 hydrate
 │   └── styles/                # variables.css（主题变量）、base.css、prose.css（正文排版）
 ├── shared/contact.ts          # 留言校验规则，前端和后端共用
 ├── server/contact-handler.ts  # 留言接口的全部逻辑（校验、蜜罐、限流、发飞书）
@@ -31,6 +34,13 @@ yiming.best/
 ├── public/                    # favicon、分享图、robots.txt、项目截图
 └── scripts/                   # 生成 favicon PNG 和分享图的脚本（手动运行）
 ```
+
+视觉：米白纸底 + 藏青墨色 + 暗金点缀（参考 regtank.ai）。动画的几条约定：
+
+- 首屏文字用纯 CSS 动画进场，不等 JS，不影响 LCP；首屏以下的内容用 `data-reveal` + `v-reveal`。没有 JS 时内容直接可见。
+- three.js（gzip 后约 130 KB）是单独的 chunk：元素接近视口、浏览器空闲时才下载；手机宽度（≤ 720px）不加载首屏场景；
+  滚出视口、切到别的标签页时停掉渲染循环；跟随浅色 / 深色主题换色；不支持 WebGL2 时保留 CSS 画的静态底纹。
+- 系统开了「减少动态效果」时：WebGL 只画静止的一帧，TaskFlow 演示不钉住、按顺序排开，进场动画全部关闭。
 
 构建产物（`dist/`）里每个页面都是一个独立的 HTML 文件，例如 `dist/projects/taskflow.html`，带各自的 `<title>`、description、canonical 和 Open Graph 标签；另外有 `404.html` 和 `sitemap.xml`。
 

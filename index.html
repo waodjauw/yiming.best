@@ -4,17 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0f22" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- 在页面绘制前读出用户手动选过的主题，避免刷新时先闪一下浅色 -->
+    <!--
+      1. 在页面绘制前读出用户手动选过的主题，避免刷新时先闪一下浅色
+      2. 标记 html.js：有 JS 时才把带 data-reveal 的内容先藏起来等进场动画；
+         4 秒后应用还没接管（脚本加载失败等），就去掉标记让内容直接显示
+    -->
     <script>
       try {
         var t = localStorage.getItem('theme')
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
       } catch (e) {}
+      document.documentElement.classList.add('js')
+      setTimeout(function () {
+        if (!window.__revealReady) document.documentElement.classList.remove('js')
+      }, 4000)
     </script>
   </head>
   <body>

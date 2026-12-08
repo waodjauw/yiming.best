@@ -18,7 +18,13 @@ useSeo({
         <p>三个都是个人项目，从设计、开发到部署由我独立完成，源码都在 GitHub 上公开。</p>
       </header>
       <div class="project-list">
-        <ProjectCard v-for="project in projects" :key="project.slug" :project="project" heading-level="h2" />
+        <ProjectCard
+          v-for="(project, i) in projects"
+          :key="project.slug"
+          :project="project"
+          :index="i"
+          heading-level="h2"
+        />
       </div>
     </div>
   </div>

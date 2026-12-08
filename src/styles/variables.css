@@ -2,81 +2,118 @@
  * 主题变量。浅色是默认值；深色有两种触发方式：
  *   1. 没手动选过 → 跟随系统（prefers-color-scheme: dark）
  *   2. 手动选过   → <html data-theme="dark|light"> 优先
+ *
+ * 配色：米白纸底 + 藏青墨色 + 暗金点缀（参考 regtank.ai 的「纸 / 墨 / 金」三色）。
+ * 金色只用在大字号数字、细线、装饰上；正文里的链接用加深的金色，保证对比度 ≥ 4.5:1。
  */
 :root {
   color-scheme: light;
-  --bg: #fbfaf8;
-  --bg-elevated: #ffffff;
-  --bg-muted: #f2f0ec;
-  --text: #1d1b18;
-  --text-muted: #57524b;
-  --text-faint: #6f6a62;
-  --border: #e4e0d9;
-  --accent: #0f6e63;
-  --accent-hover: #0b5a51;
-  --accent-soft: #e2f1ee;
-  --accent-contrast: #ffffff;
-  --danger: #b42318;
-  --danger-soft: #fdecea;
-  --success: #116b3a;
-  --success-soft: #e6f4ec;
-  --warning: #8a4b00;
-  --warning-soft: #fdf1df;
-  --shadow: 0 1px 2px rgb(29 27 24 / 6%), 0 4px 16px rgb(29 27 24 / 6%);
+  --bg: #f4f1ea;
+  --bg-elevated: #fbfaf6;
+  --bg-muted: #ebe6da;
+  --paper-line: #ddd6c6;
+  --text: #161a3d;
+  --text-muted: #46496a;
+  --text-faint: #6a6b80;
+  --text-ghost: #888797;
+  --border: #ddd6c6;
+  --border-strong: #c9bfa8;
+  --gold: #a07f3c;
+  --gold-strong: #806226;
+  --gold-soft: #efe5cf;
+  --accent: #806226;
+  --accent-hover: #664d1c;
+  --accent-soft: #efe5cf;
+  --accent-contrast: #fbfaf6;
+  --ink: #1b1f4b;
+  --ink-hover: #2a2f66;
+  --ink-contrast: #f4f1ea;
+  --danger: #a8261b;
+  --danger-soft: #f8e5e0;
+  --success: #24683e;
+  --success-soft: #e3efe3;
+  --warning: #84500a;
+  --warning-soft: #f6ead4;
+  --shadow: 0 1px 2px rgb(22 26 61 / 5%), 0 8px 24px rgb(22 26 61 / 6%);
+  --shadow-lift: 0 2px 4px rgb(22 26 61 / 6%), 0 18px 40px rgb(22 26 61 / 10%);
+  --header-bg: rgb(244 241 234 / 82%);
 
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
-  --radius: 10px;
-  --radius-sm: 6px;
+  --radius: 4px;
+  --radius-sm: 3px;
   --content: 720px;
-  --wide: 1040px;
-  --gutter: clamp(16px, 4vw, 32px);
+  --wide: 1160px;
+  --gutter: clamp(18px, 4vw, 40px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #121212;
-  --bg-elevated: #1b1b1a;
-  --bg-muted: #232321;
-  --text: #ecebe8;
-  --text-muted: #b5b1aa;
-  --text-faint: #9a958d;
-  --border: #33322f;
-  --accent: #4fd1bf;
-  --accent-hover: #7fe0d2;
-  --accent-soft: #15322e;
-  --accent-contrast: #0b1f1c;
+  --bg: #0d0f22;
+  --bg-elevated: #14172f;
+  --bg-muted: #1b1f3b;
+  --paper-line: #272b4a;
+  --text: #eee8da;
+  --text-muted: #bdb7a9;
+  --text-faint: #98938a;
+  --text-ghost: #6c6b80;
+  --border: #272b4a;
+  --border-strong: #3a3e60;
+  --gold: #d2ae68;
+  --gold-strong: #e2c27f;
+  --gold-soft: #2a2614;
+  --accent: #e2c27f;
+  --accent-hover: #f0d79f;
+  --accent-soft: #2a2614;
+  --accent-contrast: #14110a;
+  --ink: #e2c27f;
+  --ink-hover: #f0d79f;
+  --ink-contrast: #14110a;
   --danger: #ff8a7a;
   --danger-soft: #3a1d19;
-  --success: #6fdc9a;
-  --success-soft: #16301f;
-  --warning: #f5b65b;
-  --warning-soft: #352712;
-  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
+  --success: #74d39a;
+  --success-soft: #142c20;
+  --warning: #f2b85f;
+  --warning-soft: #33260f;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 28%);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 35%), 0 18px 40px rgb(0 0 0 / 40%);
+  --header-bg: rgb(13 15 34 / 78%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #121212;
-    --bg-elevated: #1b1b1a;
-    --bg-muted: #232321;
-    --text: #ecebe8;
-    --text-muted: #b5b1aa;
-    --text-faint: #9a958d;
-    --border: #33322f;
-    --accent: #4fd1bf;
-    --accent-hover: #7fe0d2;
-    --accent-soft: #15322e;
-    --accent-contrast: #0b1f1c;
+    --bg: #0d0f22;
+    --bg-elevated: #14172f;
+    --bg-muted: #1b1f3b;
+    --paper-line: #272b4a;
+    --text: #eee8da;
+    --text-muted: #bdb7a9;
+    --text-faint: #98938a;
+    --text-ghost: #6c6b80;
+    --border: #272b4a;
+    --border-strong: #3a3e60;
+    --gold: #d2ae68;
+    --gold-strong: #e2c27f;
+    --gold-soft: #2a2614;
+    --accent: #e2c27f;
+    --accent-hover: #f0d79f;
+    --accent-soft: #2a2614;
+    --accent-contrast: #14110a;
+    --ink: #e2c27f;
+    --ink-hover: #f0d79f;
+    --ink-contrast: #14110a;
     --danger: #ff8a7a;
     --danger-soft: #3a1d19;
-    --success: #6fdc9a;
-    --success-soft: #16301f;
-    --warning: #f5b65b;
-    --warning-soft: #352712;
-    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
+    --success: #74d39a;
+    --success-soft: #142c20;
+    --warning: #f2b85f;
+    --warning-soft: #33260f;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 28%);
+    --shadow-lift: 0 2px 4px rgb(0 0 0 / 35%), 0 18px 40px rgb(0 0 0 / 40%);
+    --header-bg: rgb(13 15 34 / 78%);
   }
 }
