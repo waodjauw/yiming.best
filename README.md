@@ -21,7 +21,7 @@ yiming.best/
 │   │   ├── projects/*.md      # 项目详情正文（背景 / 我做了什么 / 难点与解决）
 │   │   └── posts/*.md         # 文章正文
 │   ├── pages/                 # 每个路由一个页面组件
-│   ├── components/            # 页头、页脚、主题切换、项目卡片、文章列表、留言表单；
+│   ├── components/            # 页头（含 SiteLogo 标志）、页脚、主题切换、项目卡片、文章列表、留言表单；
 │   │                          # BuildStory + StoryScene（首页钉住滚动的 TaskFlow 四步演示）、WebGLCanvas、CountUp
 │   ├── three/                 # three.js 场景：cardField（首屏卡片海）、goldOrb（页尾金色粒子球）
 │   ├── directives/reveal.ts   # v-reveal：滚进视口时加 data-revealed，配合 base.css 的 [data-reveal] 做进场动画

@@ -792,6 +792,15 @@ const quota = 20
     font-size: 13.5px;
   }
 
+  /* 窄屏一行放不下那句话：允许换行，去掉逐字打出的动画，只留光标闪烁 */
+  .ai-input__typed {
+    white-space: normal;
+  }
+
+  .is-live .ai-input__typed {
+    animation: caret 0.75s step-end 0s 4;
+  }
+
   .paper::after {
     display: none;
   }

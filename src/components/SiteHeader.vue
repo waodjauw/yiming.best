@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import SiteLogo from './SiteLogo.vue'
 import ThemeToggle from './ThemeToggle.vue'
 
 const route = useRoute()
@@ -30,10 +31,13 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   <header class="site-header" :class="{ 'is-scrolled': scrolled }">
     <div class="container site-header__inner">
       <RouterLink to="/" class="brand" aria-label="卢一铭 · 首页">
-        <span class="brand__name">卢一铭</span>
-        <svg class="brand__swash" viewBox="0 0 64 8" aria-hidden="true" preserveAspectRatio="none">
-          <path d="M1 5.5C14 2.2 33 1.6 63 4.2" />
-        </svg>
+        <SiteLogo class="brand__logo" />
+        <span class="brand__text">
+          <span class="brand__name">卢一铭</span>
+          <svg class="brand__swash" viewBox="0 0 64 8" aria-hidden="true" preserveAspectRatio="none">
+            <path d="M1 5.5C14 2.2 33 1.6 63 4.2" />
+          </svg>
+        </span>
       </RouterLink>
       <nav aria-label="主导航">
         <ul class="nav">
@@ -88,16 +92,30 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 }
 
 .brand {
-  position: relative;
   display: inline-flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   margin-right: auto;
-  padding: 6px 0 8px;
+  padding: 6px 0;
   color: var(--text);
   font-size: 19px;
   font-weight: 600;
   letter-spacing: 0.08em;
   line-height: 1.2;
+}
+
+/* 标志悬停时轻轻转一下 */
+.brand__logo {
+  transition: transform 0.6s var(--ease-out);
+}
+
+.brand:hover .brand__logo {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.brand__text {
+  position: relative;
+  padding-bottom: 4px;
 }
 
 .brand:hover {
@@ -110,7 +128,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   position: absolute;
   left: -2px;
   right: -4px;
-  bottom: 2px;
+  bottom: -3px;
   width: calc(100% + 6px);
   height: 7px;
   overflow: visible;
@@ -259,10 +277,26 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   }
 }
 
+@media (max-width: 420px) {
+  .brand {
+    gap: 8px;
+  }
+
+  .brand .brand__logo {
+    width: 26px;
+    height: 26px;
+  }
+}
+
 @media (max-width: 380px) {
   .brand {
     font-size: 17px;
     letter-spacing: 0.04em;
+  }
+
+  /* 太窄的屏幕只留标志，名字由 aria-label 提供 */
+  .brand__text {
+    display: none;
   }
 
   .nav__link {

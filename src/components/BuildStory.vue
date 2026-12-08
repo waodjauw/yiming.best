@@ -451,7 +451,8 @@ onBeforeUnmount(() => {
 
 @media (max-width: 960px) {
   .step {
-    grid-template-columns: 1fr;
+    /* minmax(0, 1fr) 而不是 1fr：否则输入框里不换行的那句话会把整列撑宽，窄屏横向溢出 */
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .step__scene {
