@@ -86,7 +86,7 @@ npm run preview                  # = wrangler pages dev，http://localhost:8788
 
 ## 部署（Cloudflare Pages）
 
-> 状态：**待部署**。下面的命令需要一铭的 Cloudflare 账号权限（`npx wrangler login`，或者设置环境变量 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`）。
+> 状态：**已上线**（2026-12-08）：https://yiming.best（Pages 项目 `yiming-best`）。重新部署时，下面的命令需要一铭的 Cloudflare 账号权限（`npx wrangler login`，或者设置环境变量 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`）。
 
 ```bash
 # 1. 创建 Pages 项目（只需一次），生产分支 main
