@@ -67,7 +67,8 @@ const liveLink = (slug: string) => projects.find((p) => p.slug === slug)?.links[
           <div class="hero__actions hero__in" style="--d: 5">
             <a class="btn btn--primary" :href="`mailto:${EMAIL}`" data-allow-mismatch>
               <AppIcon name="mail" />
-              {{ EMAIL }}
+              <!-- 邮箱单独包一层：Vue 只对「元素的文本内容」认 data-allow-mismatch，裸文本节点不认 -->
+              <span>{{ EMAIL }}</span>
             </a>
             <a class="btn" :href="GITHUB_URL" rel="noopener">
               <AppIcon name="github" />
@@ -212,7 +213,8 @@ const liveLink = (slug: string) => projects.find((p) => p.slug === slug)?.links[
           <div class="hero__actions" data-reveal v-reveal="240">
             <a class="btn btn--primary" :href="`mailto:${EMAIL}`" data-allow-mismatch>
               <AppIcon name="mail" />
-              {{ EMAIL }}
+              <!-- 邮箱单独包一层：Vue 只对「元素的文本内容」认 data-allow-mismatch，裸文本节点不认 -->
+              <span>{{ EMAIL }}</span>
             </a>
             <RouterLink class="btn" to="/contact">给我留言</RouterLink>
           </div>
